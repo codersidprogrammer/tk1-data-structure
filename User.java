@@ -28,7 +28,7 @@ public class User {
     // Getter playlist: protected supaya hanya class turunan (Admin dan Member) yang bisa memakainya.
     protected Playlist getPlaylist() { return playlist; }
 
-    // Getter jumlah lagu: public supaya class lain (misalnya Main) tidak perlu mengakses playlist langsung.
+    // Getter jumlah lagu: public supaya class lain (misalnya PlaylistOOP) tidak perlu mengakses playlist langsung.
     public int getJumlahLagu() { return playlist.getJumlah(); }
 
     // Ini method yang akan di override oleh class turunannya (polymorphism)

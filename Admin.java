@@ -27,7 +27,7 @@ public class Admin extends User {
 
     // Menambah lagu baru ke playlist.
     // Semua data divalidasi dulu, lalu hasilnya dikembalikan sebagai pesan
-    // supaya Main tinggal menampilkannya.
+    // supaya PlaylistOOP tinggal menampilkannya.
     public String tambahLagu(String judul, String artis, double durasi) {
         if (judul == null || judul.trim().isEmpty()) {
             return "Judul tidak boleh kosong.";
@@ -38,7 +38,7 @@ public class Admin extends User {
         if (durasi <= 0) {
             return "Durasi harus lebih dari 0 menit.";
         }
-        if (cariLagu(judul.trim()) != null) {
+        if (getPlaylist().cariLagu(judul.trim()) != null) {
             return "Lagu \"" + judul.trim() + "\" sudah ada di playlist.";
         }
         // tambahLagu() di Playlist mengembalikan false kalau array sudah penuh.
@@ -46,15 +46,5 @@ public class Admin extends User {
             return "Playlist sudah penuh, lagu tidak bisa ditambahkan.";
         }
         return "Lagu \"" + judul.trim() + "\" berhasil ditambahkan.";
-    }
-
-    // Mengecek judul yang sama (tidak peduli huruf besar/kecil) supaya tidak ada data ganda.
-    private Lagu cariLagu(String judul) {
-        for (int i = 0; i < getPlaylist().getJumlah(); i++) {
-            if (getPlaylist().getLagu(i).getJudul().equalsIgnoreCase(judul)) {
-                return getPlaylist().getLagu(i);
-            }
-        }
-        return null;
     }
 }

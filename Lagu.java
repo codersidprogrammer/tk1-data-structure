@@ -22,7 +22,11 @@ public class Lagu {
     public Lagu(String judul, String artis, double durasi) {
         this.judul = judul;
         this.artis = artis;
-        setDurasi(durasi); // lewat setter supaya ikut divalidasi
+        // Constructor menolak durasi tidak valid supaya tidak ada objek Lagu dengan durasi 0.
+        if (durasi <= 0) {
+            throw new IllegalArgumentException("Durasi harus lebih dari 0 menit.");
+        }
+        this.durasi = durasi;
     }
 
     public String getJudul() { return judul; }

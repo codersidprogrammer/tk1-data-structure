@@ -25,8 +25,24 @@ public class Playlist {
 
     public int getJumlah() { return jumlah; }
 
-    // Mengambil lagu pada indeks tertentu
-    public Lagu getLagu(int index) { return daftarLagu[index]; }
+    // Mengambil lagu pada indeks tertentu. Mengembalikan null kalau indeks di luar batas.
+    public Lagu getLagu(int index) {
+        if (index < 0 || index >= jumlah) {
+            return null;
+        }
+        return daftarLagu[index];
+    }
+
+    // Mencari lagu berdasarkan judul (tidak peduli huruf besar/kecil).
+    // Mengembalikan lagu yang ditemukan, atau null kalau tidak ada.
+    public Lagu cariLagu(String judul) {
+        for (int i = 0; i < jumlah; i++) {
+            if (daftarLagu[i].getJudul().equalsIgnoreCase(judul)) {
+                return daftarLagu[i];
+            }
+        }
+        return null;
+    }
 
     // Menambah lagu ke array. Mengembalikan false kalau array sudah penuh.
     public boolean tambahLagu(Lagu lagu) {

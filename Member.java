@@ -26,12 +26,7 @@ public class Member extends User { // extends ini untuk membuat kelas ini bisa m
 
     // Mencari lagu berdasarkan judul.
     public Lagu cariLagu(String judul) {
-        for (int i = 0; i < getPlaylist().getJumlah(); i++) {
-            if (getPlaylist().getLagu(i).getJudul().equalsIgnoreCase(judul)) { // ini untuk membuat sistem tidak peduli huruf besar/kecil.
-                return getPlaylist().getLagu(i);
-            }
-        }
-        return null;
+        return getPlaylist().cariLagu(judul); // pencarian ditulis sekali di Playlist
     }
 
     // Menampilkan detail lagu tertentu hasil pencarian

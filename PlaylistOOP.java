@@ -9,13 +9,12 @@
  * 4. MARULI TUA HASIAN SIAGIAN - 2902855702
  * 5. ERY SADEWO - 2802645393
  *
- * Class ini dikerjakan oleh: MOCHAMMAD DIMAS EDITIYA - 2902860974
  */
 
 import java.util.Scanner;
 
 // Class utama untuk menjalankan program: pilih peran, lalu masuk ke menu sesuai hak aksesnya.
-public class Main {
+public class PlaylistOOP {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
@@ -40,10 +39,10 @@ public class Main {
         User pengguna;
         if (pilihan.equals("1")) {
             System.out.print("Masukkan nama admin: ");
-            pengguna = new Admin(input.nextLine().trim(), playlist);
+            pengguna = new Admin(bacaNama(input), playlist);
         } else if (pilihan.equals("2")) {
             System.out.print("Masukkan nama member: ");
-            pengguna = new Member(input.nextLine().trim(), playlist);
+            pengguna = new Member(bacaNama(input), playlist);
         } else {
             System.out.println("Pilihan tidak valid. Program dihentikan.");
             input.close();
@@ -140,6 +139,16 @@ public class Main {
             }
             System.out.println();
         }
+    }
+
+    // Membaca nama pengguna. Diulang terus sampai nama tidak kosong.
+    private static String bacaNama(Scanner input) {
+        String nama = input.nextLine().trim();
+        while (nama.isEmpty()) {
+            System.out.print("Nama tidak boleh kosong. Masukkan lagi: ");
+            nama = input.nextLine().trim();
+        }
+        return nama;
     }
 
     // Membaca durasi dari input. Mengembalikan null kalau bukan angka.

@@ -9,7 +9,7 @@
  * 4. MARULI TUA HASIAN SIAGIAN - 2902855702
  * 5. ERY SADEWO - 2802645393
  *
- * Class ini dikerjakan oleh: 
+ * Class ini dikerjakan oleh: MARULI TUA HASIAN SIAGIAN - 2902855702
  */
 
 // Merepresentasikan satu lagu. Atribut private (enkapsulasi), diakses lewat getter dan setter.

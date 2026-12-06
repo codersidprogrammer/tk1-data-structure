@@ -42,7 +42,7 @@ public class Admin extends User {
             return "Lagu \"" + judul.trim() + "\" sudah ada di playlist.";
         }
         // tambahLagu() di Playlist mengembalikan false kalau array sudah penuh.
-        if (!playlist.tambahLagu(new Lagu(judul.trim(), artis.trim(), durasi))) {
+        if (!getPlaylist().tambahLagu(new Lagu(judul.trim(), artis.trim(), durasi))) {
             return "Playlist sudah penuh, lagu tidak bisa ditambahkan.";
         }
         return "Lagu \"" + judul.trim() + "\" berhasil ditambahkan.";
@@ -50,9 +50,9 @@ public class Admin extends User {
 
     // Mengecek judul yang sama (tidak peduli huruf besar/kecil) supaya tidak ada data ganda.
     private Lagu cariLagu(String judul) {
-        for (int i = 0; i < playlist.getJumlah(); i++) {
-            if (playlist.getLagu(i).getJudul().equalsIgnoreCase(judul)) {
-                return playlist.getLagu(i);
+        for (int i = 0; i < getPlaylist().getJumlah(); i++) {
+            if (getPlaylist().getLagu(i).getJudul().equalsIgnoreCase(judul)) {
+                return getPlaylist().getLagu(i);
             }
         }
         return null;

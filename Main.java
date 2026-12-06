@@ -125,11 +125,11 @@ public class Main {
                     member.lihatDetailLagu(input.nextLine().trim());
                     break;
                 case "3":
-                    if (member.playlist.getJumlah() == 0) {
+                    if (member.getJumlahLagu() == 0) {
                         System.out.println("Playlist masih kosong, rata-rata durasi belum bisa dihitung.");
                     } else {
                         System.out.printf("Rata-rata durasi: %.2f menit (%d lagu)%n",
-                                member.hitungRataRataDurasi(), member.playlist.getJumlah());
+                                member.hitungRataRataDurasi(), member.getJumlahLagu());
                     }
                     break;
                 case "0":

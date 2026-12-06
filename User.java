@@ -9,13 +9,13 @@
  * 4. MARULI TUA HASIAN SIAGIAN - 2902855702
  * 5. ERY SADEWO - 2802645393
  *
- * Class ini dikerjakan oleh: 
+ * Class ini dikerjakan oleh: RESTA FEBYANTO - 2902839062
  */
 
 // Parent class: berisi data dan perilaku yang sama untuk semua pengguna.
 public class User {
     private String nama;
-    protected Playlist playlist; // protected supaya bisa dipakai class turunan.
+    private Playlist playlist; // private (enkapsulasi), diakses lewat getter.
 
     public User(String nama, Playlist playlist) {
         this.nama = nama;
@@ -24,6 +24,12 @@ public class User {
 
     public String getNama() { return nama; }
     public void setNama(String nama) { this.nama = nama; }
+
+    // Getter playlist: protected supaya hanya class turunan (Admin dan Member) yang bisa memakainya.
+    protected Playlist getPlaylist() { return playlist; }
+
+    // Getter jumlah lagu: public supaya class lain (misalnya Main) tidak perlu mengakses playlist langsung.
+    public int getJumlahLagu() { return playlist.getJumlah(); }
 
     // Ini method yang akan di override oleh class turunannya (polymorphism)
     public void tampilkanAkses() {

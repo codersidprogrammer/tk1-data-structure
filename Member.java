@@ -9,7 +9,7 @@
  * 4. MARULI TUA HASIAN SIAGIAN - 2902855702
  * 5. ERY SADEWO - 2802645393
  *
- * Class ini dikerjakan oleh: 
+ * Class ini dikerjakan oleh: ERY SADEWO - 2802645393
  */
 
 // Member bisa melihat dan mencari lagu dan menghitung rata-rata durasi.
@@ -26,9 +26,9 @@ public class Member extends User { // extends ini untuk membuat kelas ini bisa m
 
     // Mencari lagu berdasarkan judul.
     public Lagu cariLagu(String judul) {
-        for (int i = 0; i < playlist.getJumlah(); i++) {
-            if (playlist.getLagu(i).getJudul().equalsIgnoreCase(judul)) { // ini untuk membuat sistem tidak peduli huruf besar/kecil.
-                return playlist.getLagu(i);
+        for (int i = 0; i < getPlaylist().getJumlah(); i++) {
+            if (getPlaylist().getLagu(i).getJudul().equalsIgnoreCase(judul)) { // ini untuk membuat sistem tidak peduli huruf besar/kecil.
+                return getPlaylist().getLagu(i);
             }
         }
         return null;
@@ -47,13 +47,13 @@ public class Member extends User { // extends ini untuk membuat kelas ini bisa m
 
     // Menghitung rata-rata durasi semua lagu: total durasi / jumlah lagu
     public double hitungRataRataDurasi() {
-        if (playlist.getJumlah() == 0) {
+        if (getPlaylist().getJumlah() == 0) {
             return 0;
         }
         double total = 0;
-        for (int i = 0; i < playlist.getJumlah(); i++) {
-            total += playlist.getLagu(i).getDurasi();
+        for (int i = 0; i < getPlaylist().getJumlah(); i++) {
+            total += getPlaylist().getLagu(i).getDurasi();
         }
-        return total / playlist.getJumlah();
+        return total / getPlaylist().getJumlah();
     }
 }
